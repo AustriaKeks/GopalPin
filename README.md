@@ -14,3 +14,13 @@ When looking at ST.exe(smartouch?) in Binary Ninja, the Strings `STMgr::SmartTou
 
 21/11/26:
 Just dumped as much of the windows CE image as possible, unfortunately the dlls didn´t want to export. The oem.res file has some more strings related to IOCTL and such. Another big discovery, changing HKLM/Drivers/Builtin/BusIoctl to another value seems to change the devices behavior. Changing it to 0 shows the password screen, albeit not working whatsoever. When the device is booted into the Pin mode, no other drives mount except the ROM. However, you can still add executables to the desktop and startup directories in the windows directory before rebooting into this state. The program which shows the pin windows is called "PinLock" (PL.exe)
+
+1/12/26
+I DID IT!!! Ok well, a bit of Cuckcoding was involved as this whole thing simply is too difficult for my knowledge of C++, windows CE ect. This program was made for the P4440, if you´re extremely lucky then your PNA might just have the same offsets. Funny enough the Superpin is not calculated from hardware IDs. Ok, it might be, but it´s stored with a very simple encryption algorithm after that. Usage for the provided program:
+-Drag secretdump.exe into any folder on the PNA.
+-insert a SD-Card and execute the program
+-drag the new files "deviceid.bin" and "secret.bin" into the folder containing the python script.
+-execute the script (python superpin.py --secret secret.bin --deviceid deviceid.bin)
+-profit
+
+again, I really do dislike that I had to resort to cuckcoding, but man, it really is mindboggling just how much better it is at this stuff than me. 
